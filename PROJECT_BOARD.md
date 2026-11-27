@@ -6,10 +6,10 @@ Numbered tasks for tracking work. Each task has a permanent number; add new task
 
 - **Task 1:** Chapter 18 `Counter` example produces nonsense output ([#78](https://github.com/AllenDowney/ThinkPython/issues/78)) — **done**; published, answered, closed.
 - **Task 2:** Chapter 17 `has_pair` exercise gives the wrong outline ([#76](https://github.com/AllenDowney/ThinkPython/issues/76)) — **done**; published, answered, closed.
-- **Task 3:** Student notebooks ship with every output stripped ([#79](https://github.com/AllenDowney/ThinkPython/issues/79)) — **done for Chapter 3**; published, answered, closed. Book-wide audit still open.
+- **Task 3:** Student notebooks ship with every output stripped ([#79](https://github.com/AllenDowney/ThinkPython/issues/79)) — **done**; book-wide audit found nothing beyond Chapter 3 (2026-11-06), and `keep` now tagged in Chapters 4–18.
 - **Task 4:** Project Gutenberg downloads make CI fail intermittently — **done**; the texts are hosted in this repo.
 - **Task 5:** Five chapters are never tested; CI is on deprecated actions and one Python version — **done**; the outputs check landed 2026-10-14 as `check_outputs.py`.
-- **Task 6:** Add `dataclass` coverage to Chapter 18? ([#77](https://github.com/AllenDowney/ThinkPython/issues/77)) — editorial decision needed.
+- **Task 6:** Add `dataclass` coverage to Chapter 18? ([#77](https://github.com/AllenDowney/ThinkPython/issues/77)) — **declined** 2026-11-06; answered and closed.
 - **Task 7:** Reply to the third-party interactive edition of Chapter 3 ([#74](https://github.com/AllenDowney/ThinkPython/issues/74)) — **done**; answered and closed by Allen.
 - **Task 8:** Repo hygiene and release tooling — **done** 2026-10-30.
 - **Task 9:** Jupyter Book 2.0 migration — **deferred** (Jan 2026 decision).
@@ -19,8 +19,11 @@ Numbered tasks for tracking work. Each task has a permanent number; add new task
 - **Task 13:** Search engine optimization — **done bar two follow-ups**: Allen's Search Console submission, and the 6-week / 3-month comparisons (due ~2026-12-01 and ~2027-01-19).
 - **Task 14:** First edition (Python 2): source, releases — **done**; 2.0.18 released 2026-10-30.
 - **Task 15:** Rename the first-edition branch `master` → `v1` — **done** 2026-10-30.
+- **Task 16:** Quizzes that LMSs can import ([plan](planning/lms_quizzes.md)) — **in progress**; questions fixed, **published** to [`quizzes/`](quizzes/) 2026-11-06; [website page](https://allendowney.github.io/ThinkPython/quizzes.html) live; Moodle and Brightspace untested.
+- **Task 17:** Teaching materials for instructors ([plan](planning/teaching_materials.md)) — **planning**; first step, list what teachers have asked for.
+- **Task 18:** Archive and mine the old Software Design materials ([plan](planning/course_archive.md)) — **planning**; sources surveyed (most on an external drive), 418 questions cataloged; every chapter mined into a verified private bank (`ThinkPythonTeaching/bank/`), 10 questions added to the public quizzes; feeds Task 17.
 
-**[#77](https://github.com/AllenDowney/ThinkPython/issues/77) is the only issue still open** — the `dataclass` question in Task 6, which needs an editorial call rather than a fix.
+**No issues or PRs are open** (2026-11-06), in this repo, ThinkPythonSolutions or ThinkPython2.
 
 ### How this repo fits together
 
@@ -142,7 +145,7 @@ The "largest first" requirement is load-bearing and was previously undocumented:
 
 ## Task 3: Student notebooks ship with every output stripped
 
-**Status:** Done for Chapter 3 on 2026-09-19 (`5295441`) — published, [answered](https://github.com/AllenDowney/ThinkPython/issues/79#issuecomment-5743154298) and closed. Book-wide audit still open.
+**Status:** Done. Chapter 3 fixed 2026-09-19 (`5295441`) — published, [answered](https://github.com/AllenDowney/ThinkPython/issues/79#issuecomment-5743154298) and closed. Audit and `keep` tagging finished 2026-11-06.
 
 **Reported by:** [@goekce in #79](https://github.com/AllenDowney/ThinkPython/issues/79), 2026-09-18
 
@@ -165,6 +168,11 @@ Result: **0 of 1370 code cells across `chapters/chap*.ipynb` have any stored out
 This is a policy question, not just a bug: blank notebooks are the point, and pre-filling outputs would spoil exercises. But worked examples the prose refers to are not exercises, and today there is no way to mark one.
 
 ### The `keep` tag: what it actually does
+
+**Update 2026-11-06:** much of what follows is out of date. Task 8 merged the prep scripts into `prep_notebooks.py`, whose `blank` mode does honor `keep`, and CLAUDE.md now warns that losing the tags empties the cells readers need. The real gap was coverage: Chapters 4–19 had no `keep` tags, so their `blank/` notebooks had **no code at all**, not even the cell that downloads `thinkpython.py`, `diagram.py` and `jupyturtle.py`, and a follow-along reader's first import failed. 63 cells in Chapters 4–18 are now tagged `keep`, matching Chapters 1–3: the download cell, the `thinkpython`/`autoreload` cell, the `%xmode` cell and the diagram-drawing cells. (Chapter 19 has no code.)
+
+The original 2026-09-19 notes:
+
 
 Investigated 2026-09-19, because the tag's presence suggested a mechanism that might already solve this. It does not.
 
@@ -200,8 +208,8 @@ Verified by running `chapters/prep_notebooks.py` over the result: the reader now
 - [x] Apply it to the three Chapter 3 exercises, including the one named in #79
 - [x] Establish what `keep` does and whether it was usable here (it is not)
 - [x] Re-execute `soln/chap03.ipynb` so the stored output matches the corrected `triangle`
-- [ ] Wider audit for other exercises whose prose promises a result the reader cannot see
-- [ ] Decide the fate of the 18 orphaned `keep` tags: finish the idea, or drop the tag and the `blank/` branch that reads it
+- [x] Wider audit for other exercises whose prose promises a result the reader cannot see — 2026-11-06: scanned all chapters for prose that promises an output just before a solution cell without showing it; the only hit (Chapter 11) states the result inline. Nothing to fix beyond Chapter 3
+- [x] Decide the fate of the `keep` tags — finished the idea: 63 cells tagged in Chapters 4–18 (2026-11-06)
 - [x] Rebuild `chapters/`, regenerate `ThinkPythonNotebooks.zip`, publish the site
 - [x] Reply on #79 and close
 
@@ -319,7 +327,7 @@ Chapter 4 is slow because `jupyturtle` sleeps `TURTLE_DELAY` (0.2s) after every 
 
 ## Task 6: Add `dataclass` coverage to Chapter 18?
 
-**Status:** Editorial decision needed
+**Status:** Declined 2026-11-06; [answered and closed](https://github.com/AllenDowney/ThinkPython/issues/77). A section was drafted and dropped: `@dataclass` needs type hints, so one example would mean introducing both decorators and type hints, and the alternative, `make_dataclass`, works without them but is not idiomatic.
 
 **Requested by:** [@alchemistcai in #77](https://github.com/AllenDowney/ThinkPython/issues/77), 2026-06-30
 
@@ -329,9 +337,9 @@ The counter-argument is scope. Chapter 18 is the "Python extras" chapter near th
 
 ### Scope
 
-- [ ] Decide: full section, a short aside next to `namedtuple`, an exercise, or decline
-- [ ] If adding: draft, execute, and keep the chapter's length in check
-- [ ] Reply on #77 either way
+- [x] Decide: full section, a short aside next to `namedtuple`, an exercise, or decline — declined
+- [x] ~~If adding: draft, execute, and keep the chapter's length in check~~
+- [x] Reply on #77 either way
 
 ---
 
@@ -580,3 +588,72 @@ The book's 82 printed `thinkpython.com/code/…` links go to the **2nd edition's
 - [x] Updated the names in Task 14 (worktree command) and GreenTeaPress Task 23
 
 ---
+
+---
+
+## Task 16: Quizzes that LMSs can import
+
+**Status:** In progress, started 2026-11-06 — **full plan in [`planning/lms_quizzes.md`](planning/lms_quizzes.md)**.
+
+**Context:** Each chapter has a formative quiz, and there is one summative quiz, 83 multiple-choice questions in all, each with a rationale for every choice. The source is `ThinkPythonSolutions/soln/quizzes.ipynb`, in O'Reilly's Markdown quiz format, which works with O'Reilly's tooling and stays as it is. Instructors want them in their LMS. Two QTI exports were made by hand (2025 and 2026) and neither imports: both are QTI 2.1, which Canvas and Brightspace support less well than 1.2, and the 2026 per-chapter zips are not even well-formed XML (an undeclared `xsi` namespace in every item).
+
+**Approach:** generate the LMS files from the source rather than by hand: QTI 1.2 for Canvas and Brightspace, Moodle XML for Moodle, and Brightspace's CSV; Blackboard and Common Cartridge to be tested. They are published in `quizzes/` in this repo. Validate them in `make tests`. Each choice keeps its rationale as feedback.
+
+### Scope
+
+- [x] Review the questions for typos and errors — 6 wrong or ambiguous answers, 13 typos and smaller issues fixed, and the `"chaptertitle"` placeholders replaced with real titles (2026-11-06)
+- [x] Settle the open questions in the plan — downloads in `quizzes/` here; generate the Brightspace CSV too; test on Canvas only
+- [x] QTI 1.2 exporter (`export_text2qti.py`, via `text2qti`), imported cleanly into Canvas 2026-11-06
+- [x] Moodle XML and Brightspace CSV exporter (`export_lms.py`), checked 2026-11-06 but untested on a real Moodle or Brightspace
+- [x] Fill-in blanks (`________`) rendered as bold and italic marks in all three LMS formats (the Chapter 10 analogy question). Fixed in the exporters and republished 2026-11-10
+- [ ] Validate the generated XML in `make tests` (checked by hand with `xmllint` so far)
+- [x] Canvas API access to a sandbox course; the old QTI 2.1 zips shown to fail silently
+- [x] Publish: `quizzes/` built by `update.py`, linked from the README and `jb/quizzes.md`; broken zips, hand-made CSV and `convert_quizzes_to_qti.py` removed (2026-11-06)
+- [ ] Ask instructors on Moodle and Brightspace to try the files
+
+---
+
+## Task 17: Teaching materials for instructors
+
+**Status:** Planning, started 2026-11-06 — **full plan in [`planning/teaching_materials.md`](planning/teaching_materials.md)**.
+
+**Context:** Teachers often ask whether there is additional material for the book, presumably slides and quizzes. The quizzes now exist (Task 16). Today's materials support **learning** (solution, student and blank notebooks, 81 exercises, the quizzes), but nothing supports **planning** a course or **assessing** students privately: the exercise solutions and the quiz answers are all public.
+
+**Candidates**, grouped in the plan: syllabus templates, a pacing guide with chapter dependencies, learning objectives, slides, instructor notes, in-class activities, graded assignments with private solutions and autograders, a private exam question bank, projects, AI guidance, and an LMS course shell.
+
+**Distribution and access** (what's free, what's private, how instructors get it) are planned on the private board in `ThinkPythonTeaching` (its Tasks 1–4), not here.
+
+### Scope
+
+- [ ] List what teachers have actually asked for (past emails), and add a feedback link to the website
+- [ ] Learning objectives, pacing guide and syllabus templates, on a "For Instructors" page that absorbs the Quizzes page
+- [ ] Decide public vs. private for assessment material, and how instructors get access (our own private repo, or O'Reilly's instructor resources)
+- [ ] Pilot slides for one chapter, generated vs. separate decks
+- [ ] Pilot one graded assignment with a private solution and an autograder
+- [ ] Scale up what works
+
+---
+
+## Task 18: Archive and mine the old Software Design materials
+
+**Status:** Planning, started 2026-11-06 — **full plan in [`planning/course_archive.md`](planning/course_archive.md)**. Feeds Task 17.
+
+**Context:** Allen taught Software Design from *Think Python* for years, and the quizzes, exams, homework and solutions are scattered: an external drive with Spring 2004 to Fall 2011 (`/media/downey/My Passport/rocky/sd*`, the largest source, and full of student records that must stay out), old course pages for 2004 to 2008 (`~/AllenDowneyCom/allendowney/sd0*`, still public on allendowney.com), Subversion checkouts for Spring 2011 and Fall 2013 (`~/svn`), downloaded Google Sites for 2011 and 2013, and `~/SoftwareDesign`. Everything predates the 3rd edition: Python 2, old chapter numbers, Swampy.
+
+**Approach:** copy everything unchanged into a private archive with a record of where it came from; convert it to text; catalog each question by topic and 3rd-edition chapter; then mine it into public quiz additions, a private exam bank (in the `quizzes.ipynb` format, so the Task 16 exporters work), in-class activities and assignments, each updated to Python 3 and checked by running it.
+
+### Scope
+
+- [x] Decide where the archive lives — private repo [`ThinkPythonTeaching`](https://github.com/AllenDowney/ThinkPythonTeaching), cloned here and gitignored (2026-11-06)
+- [x] Find the material Allen remembered as "on Canvas" — it's the external drive
+- [ ] Look for the 2021 Takeout archives of the classic Google Sites in Drive; find any other terms (2005, 2009, 2010, 2012)
+- [x] Gather the sources into `ThinkPythonTeaching/archive/` — 1,863 files from 8 terms (2004–2013), student folders, projects, repos and records skipped and logged only as counts (2026-11-06, `a12e8c1`)
+- [x] Convert to text (`text/`, 1,590 files) and catalog by file (`catalog/files.csv`) — 2026-11-06
+- [x] Catalog by question: 418 questions, 314 distinct, `catalog/REPORT.md` by chapter (2026-11-06)
+- [x] Purge the student files that reached the private repo's early history — history squashed to one commit and force-pushed (2026-11-06)
+- [x] Mine Chapters 9–11 (2026-11-06): `bank/chap09.md`–`chap11.md` with passing check scripts; 2 public quiz additions
+- [x] Mine Chapters 2–6 (2026-11-06); 4 more public quiz additions
+- [x] Mine Chapters 14–17 (2026-11-06); 2 more public quiz additions
+- [x] Mine the remaining chapters (7, 8, 12, 13, 18) — 2026-11-06; 2 more public quiz additions
+- [ ] Allen: check the MLA rules paraphrased in `ch18-sort-entries` against the handbook
+- [ ] Turn the reviewed bank into the material teachers get (Task 17)
